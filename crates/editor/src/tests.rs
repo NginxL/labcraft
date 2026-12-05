@@ -929,6 +929,19 @@ fn a_list_of_values_opens_on_the_iteration_shown() {
     assert!(!painted.iter().any(|text| text.contains("  1  v0")), "{painted:?}");
 }
 
+/// The curve follows the name token of a number wire in a real drawing: `type.number` in colour-by-type mode and no
+/// type token otherwise, where the curve uses `wire.data`.
+#[test]
+fn a_series_curve_gets_its_type_token_from_a_real_number_wire() {
+    let plain = drawing(ARMS, &ViewState::default());
+    let coloured =
+        drawing(ARMS, &ViewState { appearance: labcraft_diagram::Appearance { by_type: true, ..Default::default() }, ..ViewState::default() });
+    let group = plain.groups.iter().position(|group| group.wire.as_ref().is_some_and(|wire| wire.value == "a")).expect("number wire a");
+
+    assert_eq!(crate::series::type_token(&plain, group), None);
+    assert_eq!(crate::series::type_token(&coloured, group), Some("type.number"));
+}
+
 /// A zoom that the host moves counts as moving, as a gesture's (11.3): the frame asks for the one where it settles, and
 /// its texts are laid out again there. A zoom set, or a pan, does not.
 #[test]
