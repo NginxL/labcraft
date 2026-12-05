@@ -920,7 +920,7 @@ fn a_list_of_values_opens_on_the_iteration_shown() {
     let mut painted = Vec::new();
     for time in [0.0, 0.1] {
         let mut output = ctx.run_ui(input(time), |ui| {
-            crate::series::show(ui, "n", &series, Theme::Light, false);
+            crate::series::show(ui, "n", &series, Theme::Light, None, false);
         });
         painted = texts(&std::mem::take(&mut output.shapes));
         output.drop_without_applying_deltas();
